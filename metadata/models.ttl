@@ -177,7 +177,7 @@
     feo:hasArchitecture <http://w3id.org/fair-eo/vocab/architecture/U_Net> ;
     feo:inAiTLASBenchmarkArena false ;
     feo:modelCategory feo:Traditional ;
-    feo:paper "https://ieeexplore.ieee.org/document/10438490" ;
+    feo:paper "https://ieeexplore.ieee.org/document/8451652" ;
     feo:priority 6 ;
     feo:supportsTaskType feo:ChangeDetection ;
     feo:timm "No" ;
