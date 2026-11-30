@@ -2,7 +2,7 @@
 
 The export is a JSON list with one entry per MLflow run (metadata, parameters, tags, metrics and
 artifacts). This script writes one row per run with the dataset, model, regime, every test metric,
-the best epoch, the wall-clock time, the run id and the checkpoint path. All tables, figures and
+the best epoch, the wall-clock time, the run id and the checkpoint file name. All tables, figures and
 statistics are generated from the file it writes.
 
 Usage, from the root of the repository:
@@ -49,7 +49,7 @@ def read_export(path, task):
             # The best epoch is the one with the lowest validation loss. It is missing when the validation loss was NaN.
             "best_epoch": int(tags["best_epoch"]) if "best_epoch" in tags else np.nan,
             "gflops": metrics.get("GFLOPS_forward_pass", np.nan),
-            "checkpoint": checkpoints[0] if checkpoints else "",
+            "checkpoint": checkpoints[0].rsplit("/", 1)[-1] if checkpoints else "",  # file name only, no server path
             "git_commit": tags.get("mlflow.source.git.commit", ""),
         }
         row.update({metric_name(k): v for k, v in metrics.items() if k.endswith("/test")})
@@ -81,9 +81,11 @@ def main():
         print(f"WARNING: several finished runs for {repeated[KEY].drop_duplicates().values.tolist()}, keeping the latest")
         df = df.drop_duplicates(KEY, keep="last")
 
-    expected = {(d, m, r) for d in DATASETS for m in MODELS for r in REGIMES}
+    expected = {(d, m, r) for d in DATASETS for m in MODELS for r in REGIMES
+                if not (r == "pretrained" and m in NO_PRETRAINED)}
     missing = sorted(expected - set(map(tuple, df[KEY].values)))
-    print(f"{len(df)} of {len(expected)} configurations have a finished run" + (f", missing: {missing}" if missing else ""))
+    print(f"{len(expected) - len(missing)} of {len(expected)} configurations have a finished run"
+          + (f", missing: {missing}" if missing else ""))
 
     metric_cols = [c for c in df.columns if c not in KEY + ["run_id", "run_name", "status", "start_utc", "hours",
                                                              "best_epoch", "gflops", "checkpoint", "git_commit"]]
@@ -94,8 +96,10 @@ def main():
     if len(nan_runs):
         print(f"WARNING: {len(nan_runs)} runs have no best epoch (NaN validation loss): "
               f"{nan_runs[KEY].values.tolist()}")
-    print(f"The pretrained runs of {sorted(NO_PRETRAINED)} start from random weights. They are kept here "
-          "but left out of the tables and statistics.")
+    random_init = df[(df["regime"] == "pretrained") & df["model"].isin(NO_PRETRAINED)]
+    if len(random_init):
+        print(f"The {len(random_init)} pretrained runs of {sorted(set(random_init['model']))} start from random "
+              "weights. They are kept here but left out of the tables and statistics.")
 
     order = {"dataset": list(DATASETS), "model": list(MODELS), "regime": REGIMES}
     df = df.sort_values(KEY, key=lambda s: s.map({v: i for i, v in enumerate(order[s.name])}))

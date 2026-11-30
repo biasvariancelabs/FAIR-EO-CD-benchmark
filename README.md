@@ -39,7 +39,7 @@ We do not host the datasets, but we provide links to original data sources, and 
 
 | Dataset | Paper | Year | Data source | Data splits | Dataloader |
 | --- | --- | --- | --- | --- | --- |
-| BANDON | [Pang et al.](https://doi.org/10.48550/arXiv.2301.10922) | 2023 | [GitHub](https://github.com/fitzpchao/BANDON) | [Train](splits/bandon_train.csv) • [Validation](splits/bandon_val.csv) • [Test](splits/bandon_test.csv) | [Python file](dataloaders/bandon.py) |
+| BANDON | [Pang et al.](https://doi.org/10.1007/s11432-022-3691-4) | 2023 | [GitHub](https://github.com/fitzpchao/BANDON) | [Train](splits/bandon_train.csv) • [Validation](splits/bandon_val.csv) • [Test](splits/bandon_test.csv) | [Python file](dataloaders/bandon.py) |
 | CLCD | [Liu et al.](https://doi.org/10.1109/JSTARS.2022.3177235) | 2022 | [GitHub](https://github.com/liumency/CropLand-CD) | [Train](splits/clcd_train.csv) • [Validation](splits/clcd_val.csv) • [Test](splits/clcd_test.csv) | [Python file](dataloaders/clcd.py) |
 | DSIFN | [Zhang et al.](https://doi.org/10.1016/j.isprsjprs.2020.06.003) | 2020 | [GitHub](https://github.com/GeoZcx/A-deeply-supervised-image-fusion-network-for-change-detection-in-remote-sensing-images/tree/master/dataset) | [Train](splits/dsifn_train.csv) • [Validation](splits/dsifn_val.csv) • [Test](splits/dsifn_test.csv) | [Python file](dataloaders/dsifn.py) |
 | EGY-BCD | [Holail et al.](https://doi.org/10.1109/LGRS.2023.3283505) | 2023 | [GitHub](https://github.com/oshholail/EGY-BCD) | [Train](splits/egy_bcd_train.csv) • [Validation](splits/egy_bcd_val.csv) • [Test](splits/egy_bcd_test.csv) | [Python file](dataloaders/egy_bcd.py) |
@@ -69,38 +69,40 @@ Model checkpoints and TensorBoard logs are available on [HuggingFace](https://hu
 
 ## Performance
 
+The tables below are generated with `scripts/make_tables.py` from `results/runs.csv`, which holds the test metrics of all runs.
+
 Mean Intersection over Union (mIoU) for models trained from scratch. The best performance is indicated in bold, and the second-best is underlined.
 
 | Dataset/Model | BIT | CGNet | ChangeFormerV6 | ChangeViT | CSSM | HRNet SiamConc | SiamCRNN | STANet | TinyCD | U-Net SiamConc | Average |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| **BANDON** | 0.5015 | 0.4785 | **0.5661** | <ins>0.5545</ins> | 0.4787 | 0.5231 | 0.5511 | 0.4921 | 0.5306 | 0.4840 | 0.5160 |
-| **CLCD** | 0.6920 | 0.6593 | 0.6569 | 0.6637 | 0.4596 | 0.6375 | <ins>0.6950</ins> | 0.6120 | 0.6612 | **0.7048** | 0.6442 |
-| **DSIFN** | 0.7711 | **0.8109** | 0.7453 | <ins>0.7919</ins> | 0.6829 | 0.6409 | 0.7863 | 0.7224 | 0.7133 | 0.7593 | 0.7424 |
-| **EGY-BCD** | 0.7783 | **0.8214** | 0.7594 | 0.7770 | 0.7005 | 0.7619 | <ins>0.7929</ins> | 0.7598 | 0.7619 | 0.7762 | 0.7689 |
-| **LEVIR-CD+** | 0.6378 | 0.6412 | 0.6561 | 0.7181 | 0.5785 | 0.6766 | 0.6907 | 0.5449 | <ins>0.7201</ins> | **0.7201** | 0.6584 |
-| **MSBC** | 0.8613 | **0.8846** | <ins>0.8730</ins> | 0.8644 | 0.6554 | 0.8172 | 0.8729 | 0.7875 | 0.7809 | 0.8699 | 0.8267 |
-| **MSOSCD** | 0.6603 | 0.6748 | 0.6612 | <ins>0.6826</ins> | 0.5330 | 0.6140 | **0.7248** | 0.6094 | 0.6003 | 0.6817 | 0.6442 |
-| **OMBRIA** | 0.6438 | 0.6343 | **0.6934** | <ins>0.6632</ins> | 0.6396 | 0.6123 | 0.6302 | 0.5798 | 0.6138 | 0.6302 | 0.6341 |
-| **Season-varying CDD** | 0.8896 | 0.6578 | 0.8110 | **0.9141** | 0.7507 | 0.8584 | <ins>0.9133</ins> | 0.8296 | 0.8556 | 0.8887 | 0.8369 |
-| **SYSU-CD** | 0.7066 | **0.7646** | 0.7212 | <ins>0.7512</ins> | 0.6909 | 0.6654 | 0.7350 | 0.6709 | 0.6650 | 0.7090 | 0.7080 |
-| **Average** | 0.7142 | 0.7027 | 0.7144 | <int>0.7381</int> |0.6170 | 0.6807 | 0.7392 | 0.6008 | 0.6903 | 0.7224 | |
+| **BANDON** | 0.5205 | **0.5759** | 0.5373 | 0.5269 | 0.4881 | 0.4880 | 0.5217 | 0.4879 | 0.4873 | <ins>0.5724</ins> | 0.5206 |
+| **CLCD** | 0.6843 | **0.7173** | 0.6527 | 0.6750 | 0.4631 | 0.6522 | <ins>0.6965</ins> | 0.6367 | 0.6544 | 0.6961 | 0.6528 |
+| **DSIFN** | 0.6340 | **0.6941** | 0.6308 | 0.6345 | 0.6094 | 0.5982 | 0.6244 | 0.5952 | 0.6223 | <ins>0.6370</ins> | 0.6280 |
+| **EGY-BCD** | 0.6464 | **0.6587** | <ins>0.6489</ins> | 0.5937 | 0.5582 | 0.6213 | 0.5903 | 0.5870 | 0.5694 | 0.6126 | 0.6087 |
+| **LEVIR-CD+** | 0.6708 | **0.8306** | 0.7202 | 0.7688 | 0.6723 | 0.6953 | 0.7200 | 0.6430 | 0.7493 | <ins>0.7798</ins> | 0.7250 |
+| **MSBC** | 0.5342 | 0.6113 | 0.5935 | 0.5906 | 0.5141 | 0.5765 | 0.5891 | 0.6055 | <ins>0.6267</ins> | **0.6542** | 0.5896 |
+| **MSOSCD** | 0.5349 | 0.5362 | 0.4947 | 0.5266 | 0.5390 | 0.5105 | <ins>0.5396</ins> | 0.5076 | 0.4957 | **0.5628** | 0.5248 |
+| **OMBRIA** | <ins>0.5615</ins> | 0.5427 | **0.6244** | 0.4998 | 0.5604 | 0.4638 | 0.5004 | 0.4609 | 0.5217 | 0.5062 | 0.5242 |
+| **Season-varying CDD** | 0.8937 | **0.9486** | <ins>0.9395</ins> | 0.9143 | 0.7383 | 0.8573 | 0.9188 | 0.8359 | 0.8546 | 0.8966 | 0.8798 |
+| **SYSU-CD** | 0.6925 | **0.7522** | 0.7223 | <ins>0.7500</ins> | 0.6907 | 0.6713 | 0.7227 | 0.6343 | 0.6947 | 0.7175 | 0.7048 |
+| **Average** | 0.6373 | **0.6868** | 0.6564 | 0.6480 | 0.5834 | 0.6134 | 0.6423 | 0.5994 | 0.6276 | <ins>0.6635</ins> | |
 
 
 Mean Intersection over Union (mIoU) for models with pre-trained backbones.
 
 | Dataset/Model | BIT | CGNet | ChangeViT | HRNet SiamConc | SiamCRNN | STANet | TinyCD | U-Net SiamConc | Average |
 |---|---|---|---|---|---|---|---|---|---|
-| **BANDON** | 0.4780 | 0.4623 | 0.5844 | 0.5672 | <ins>0.5957</ins> | 0.4979 | 0.5568 | **0.6114** | 0.5442 |
-| **CLCD** | 0.7104 | 0.5061 | 0.7101 | <ins>0.7182</ins> | 0.7088 | 0.5198 | 0.6821 | **0.7521** | 0.6634 |
-| **DSIFN** | 0.7551 | 0.8396 | 0.8282 | 0.8044 | <ins>0.8459</ins> | 0.8075 | 0.7819 | **0.8569** | 0.8149 |
-| **EGY-BCD** | 0.8065 | 0.7409 | 0.8066 | <ins>0.8433</ins> | **0.8445** | 0.8074 | 0.7619 | 0.8338 | 0.8056 |
-| **LEVIR-CD+** | 0.6690 | 0.5592 | <ins>0.7317</ins> |  0.7249 | 0.7250 | 0.7031 | 0.7254 | **0.7478** | 0.6983 |
-| **MSBC** | 0.8849 | 0.7223 | 0.8738 | 0.8892 | **0.8950** | 0.8592 | 0.7762 | <ins>0.8943</ins> | 0.8494 |
-| **MSOSCD** | 0.7924 | 0.5820 | 0.7735 | 0.7750 | <ins>0.8076</ins> | 0.7280 | 0.5749 | **0.8169** | 0.7313 |
-| **OMBRIA** | 0.6684 | <ins>0.7051</ins> | 0.6992 | 0.6952 | 0.6903 | 0.6282 | 0.6593 | **0.7114** | 0.6821 |
-| **Season-varying CDD** | 0.8946 | 0.7924 | 0.9243 | 0.9224 | <ins>0.9334</ins> | 0.8964 | 0.8501 | **0.9407** | 0.8943 |
-| **SYSU-CD** | 0.7227 | 0.7279 | **0.7774** | 0.7166 | 0.7508 | 0.6642 | 0.7298 | <ins>0.7656</ins> | 0.7319 |
-| **Average** | 0.7382 | 0.6638 | 0.7709 | 0.7657 | <int>0.7797</int> | 0.7112 | 0.7098 | **0.7931** | |
+| **BANDON** | 0.4874 | **0.6110** | 0.5750 | 0.4900 | 0.5261 | 0.4889 | 0.5344 | <ins>0.6075</ins> | 0.5400 |
+| **CLCD** | 0.7090 | **0.7602** | 0.7438 | 0.7157 | 0.7235 | 0.4631 | 0.6760 | <ins>0.7510</ins> | 0.6928 |
+| **DSIFN** | 0.7080 | 0.7368 | 0.7251 | 0.7141 | **0.7452** | 0.6920 | 0.6444 | <ins>0.7369</ins> | 0.7128 |
+| **EGY-BCD** | 0.6415 | **0.6982** | 0.6278 | <ins>0.6869</ins> | 0.6816 | 0.6455 | 0.5894 | 0.6860 | 0.6571 |
+| **LEVIR-CD+** | 0.7246 | **0.8439** | 0.8065 | 0.7822 | 0.7723 | 0.7457 | 0.7399 | <ins>0.8255</ins> | 0.7801 |
+| **MSBC** | 0.5942 | 0.6036 | **0.6534** | 0.6068 | 0.6123 | 0.4636 | 0.5658 | <ins>0.6438</ins> | 0.5929 |
+| **MSOSCD** | 0.5278 | 0.4941 | **0.5681** | 0.5218 | 0.5084 | 0.4431 | 0.4740 | <ins>0.5347</ins> | 0.5090 |
+| **OMBRIA** | 0.5707 | 0.5441 | **0.6002** | 0.5145 | 0.5651 | 0.4104 | <ins>0.5741</ins> | 0.5689 | 0.5435 |
+| **Season-varying CDD** | 0.8933 | **0.9472** | 0.9232 | 0.9242 | 0.9314 | 0.8942 | 0.8475 | <ins>0.9392</ins> | 0.9125 |
+| **SYSU-CD** | 0.7132 | 0.7500 | **0.7645** | 0.7144 | 0.7539 | 0.6747 | 0.7366 | <ins>0.7563</ins> | 0.7330 |
+| **Average** | 0.6570 | <ins>0.6989</ins> | 0.6988 | 0.6671 | 0.6820 | 0.5921 | 0.6382 | **0.7050** | |
 
 ## Citation
 
@@ -114,5 +116,5 @@ If you use this benchmark or code in your research, please cite our paper:
       eprint={2608.28247},
       archivePrefix={arXiv},
       primaryClass={cs.CV},
-      url={[https://arxiv.org/abs/2608.28247](https://arxiv.org/abs/2608.28247)}, 
+      url={https://arxiv.org/abs/2608.28247}, 
 }

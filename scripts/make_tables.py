@@ -33,7 +33,8 @@ EFFICIENCY_CAPTION = (
     r"Resource profiling and computational efficiency of the benchmarked models. Peak activation memory is estimated "
     r"for a training batch of size 16. Latency and throughput are measured on a single GPU with bi-temporal input "
     r"tensor of size $2 \times 3 \times 256 \times 256$ (batch size 1 for latency and 16 for throughput). Training "
-    r"times represent the average wall-clock duration to reach convergence across all benchmark datasets.")
+    r"times represent the average wall-clock duration to reach convergence across all benchmark datasets, with the "
+    r"standard deviation across the datasets given after $\pm$.")
 NA_NOTE = " %s means that no weights pre-trained on ImageNet-1K are available for the model."
 
 
