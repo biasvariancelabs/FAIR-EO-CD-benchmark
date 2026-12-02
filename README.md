@@ -8,7 +8,12 @@
 <sup>3</sup>Department of Knowledge Technologies, Jožef Stefan Institute&emsp;&emsp;<sup>4</sup>Télécom Paris, Institut Polytechnique de Paris
 
 <br><br>
-<a href='https://huggingface.co/bvlabs/FAIR-EO-CD-benchmark'><img src='https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-FAIR--EO--CD--benchmark-yellow'></a>
+<a href="https://arxiv.org/abs/2608.28247"><img src="https://img.shields.io/badge/arXiv-2608.28247-B31B1B"></a>
+<a href="https://huggingface.co/bvlabs/FAIR-EO-CD-benchmark"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-FAIR--EO--CD--benchmark-yellow"></a>
+<a href="https://doi.org/10.5281/zenodo.24714058"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24714058.svg"></a>
+<a href="https://github.com/biasvariancelabs/aitlas"><img src="https://img.shields.io/badge/AiTLAS-2.0.2-1C6B73"></a>
+<a href="https://eodata.bvlabs.ai/ai4eo/#/data"><img src="https://img.shields.io/badge/FAIR--EO%20Hub-dataset%20metadata-E8961E"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue"></a>
 </div>
 
 ## Summary
