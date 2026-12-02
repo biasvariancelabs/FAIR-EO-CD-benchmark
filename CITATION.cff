@@ -1,6 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite our paper."
 title: "FAIR-EO-CD-benchmark"
+version: "2.0.0"
+date-released: "2026-12-02"
 authors:
   - family-names: "Tomanič"
     given-names: "Tadej"
@@ -40,3 +42,6 @@ preferred-citation:
     - type: other
       value: "arXiv:2608.28247"
       description: "arXiv preprint"
+    - type: doi
+      value: "10.5281/zenodo.24714058"
+      description: "Model checkpoints and TensorBoard logs (v2.0.0)"
