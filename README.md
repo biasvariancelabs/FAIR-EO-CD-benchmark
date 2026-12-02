@@ -69,7 +69,7 @@ Model checkpoints and TensorBoard logs are available on [HuggingFace](https://hu
 
 ## Performance
 
-The tables below are generated with `scripts/make_tables.py` from `results/runs.csv`, which holds the test metrics of all runs.
+The tables below are generated with `scripts/make_tables.py` from `results/runs.csv`, which holds the test metrics of all runs. `results/manifest.csv` links every result to its MLflow run, seed and configuration, and to its checkpoint (with SHA-256) and log on Hugging Face and Zenodo.
 
 Mean Intersection over Union (mIoU) for models trained from scratch. The best performance is indicated in bold, and the second-best is underlined.
 
