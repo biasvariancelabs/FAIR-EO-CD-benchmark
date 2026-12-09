@@ -10,7 +10,7 @@ PREFIX ai4qc: <http://purl.org/ai4qc#>
 # 1) Leaderboard: macro-F1 on the test split, per model + dataset
 SELECT ?model ?dataset ?f1 WHERE {
   ?run it6:realizes ?m ; feo:onDataset ?d ; feo:hasEvaluationResult ?er .
-  ?m feo:modelType ?model . ?d owl:sameAs/dct:title ?dataset .
+  ?m feo:modelType ?model . ?d owl:sameAs?/dct:title ?dataset .
   ?er feo:hasMeasure feo:F1Score ; feo:hasAggregation feo:Macro ;
       feo:onSplit feo:TestSplit ; feo:value ?f1 .
 } ORDER BY DESC(?f1)
@@ -32,7 +32,7 @@ SELECT ?model ?dataset ?f1 WHERE {
 # 4) All runs for one task type, with their best epoch
 # SELECT ?run ?dataset ?epoch WHERE {
 #   ?run it6:hasTask [ it6:hasTaskType feo:SemanticSegmentation ] ;
-#        feo:onDataset/owl:sameAs/dct:title ?dataset ; feo:bestEpoch ?epoch .
+#        feo:onDataset/owl:sameAs?/dct:title ?dataset ; feo:bestEpoch ?epoch .
 # }
 
 # 5) Join runs to the method catalogue: macro-F1 on test, by architecture/backbone
@@ -64,7 +64,7 @@ SELECT ?model ?dataset ?f1 WHERE {
 #   ?run it6:realizes ?m ; feo:onDataset ?d ; feo:hasEvaluationResult ?er .
 #   ?m feo:modelType ?model .
 #   OPTIONAL { ?m feo:basedOnMethod/feo:hasArchitecture/skos:prefLabel ?arch }
-#   OPTIONAL { ?d owl:sameAs/dct:title ?dataset } OPTIONAL { ?d owl:sameAs/ai4qc:numberOfClasses ?nclasses }
+#   OPTIONAL { ?d owl:sameAs?/dct:title ?dataset } OPTIONAL { ?d owl:sameAs?/ai4qc:numberOfClasses ?nclasses }
 #   ?er feo:hasMeasure feo:F1Score ; feo:hasAggregation feo:Macro ;
 #       feo:onSplit feo:TestSplit ; feo:value ?f1 .
 # } ORDER BY DESC(?f1)
@@ -80,7 +80,7 @@ SELECT ?model ?dataset ?f1 WHERE {
 # SELECT ?ds ?runTask ?dsTask ?consistent WHERE {
 #   ?run feo:onDataset ?d ; it6:hasTask/it6:hasTaskType ?rt .
 #   ?rt skos:prefLabel ?runTask . ?d rdfs:label ?ds .
-#   OPTIONAL { ?d owl:sameAs/ai4qc:has_task/ai4qc:taskType ?dsTask }
+#   OPTIONAL { ?d owl:sameAs?/ai4qc:has_task/ai4qc:taskType ?dsTask }
 #   BIND(LCASE(STR(?runTask)) AS ?r) BIND(LCASE(STR(?dsTask)) AS ?t)
 #   BIND(IF(!BOUND(?dsTask),"dataset not catalogued",
 #         IF(CONTAINS(?r, ?t) || CONTAINS(?t, ?r) || EXISTS{?rt skos:broader+/skos:prefLabel ?b . FILTER(LCASE(STR(?b)) = ?t)},
@@ -93,7 +93,7 @@ SELECT ?model ?dataset ?f1 WHERE {
 #        it6:realizes/feo:modelType ?model ;
 #        feo:pretrained ?pretrained ;
 #        feo:hasEvaluationResult ?res .
-#   ?d owl:sameAs/dct:title "Bandon dataset" .
+#   ?d owl:sameAs?/dct:title "Bandon dataset" .
 #   ?res feo:hasMeasure feo:IoU ; feo:hasAggregation feo:Mean ;
 #        feo:onSplit feo:TestSplit ; feo:value ?miou .
 # } ORDER BY DESC(?miou)

@@ -19,7 +19,7 @@
      xmlns:dcatap="http://data.europa.eu/r5r/"
      xmlns:dcterms="http://purl.org/dc/terms/"
      xmlns:sdmx-attribute="http://purl.org/linked-data/sdmx/2009/attribute#">
-    <owl:Ontology rdf:about="http://purl.org/ai4qc"/>
+    <owl:Ontology rdf:about="http://purl.org/ai4qc">
         <owl:versionInfo>1.0</owl:versionInfo>
         <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
     </owl:Ontology>

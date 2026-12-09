@@ -36366,45 +36366,45 @@
     it6:hasSourceData <http://w3id.org/fair-eo/id/dataset/bandon> ;
     it6:hasTaskType feo:ChangeDetection .
 
-<http://w3id.org/fair-eo/id/dataset/bandon> a <https://purl.org/faireo#AI_EOTrainingDataset> ;
+<http://w3id.org/fair-eo/id/dataset/bandon> a <http://purl.org/ai4qc#AI_EOTrainingDataset> ;
     rdfs:label "bandon" ;
-    owl:sameAs <https://purl.org/faireo/4E673BDA7FF51E114EFB40CF79DFFC12> .
+    owl:sameAs <http://purl.org/ai4qc/4E673BDA7FF51E114EFB40CF79DFFC12> .
 
-<http://w3id.org/fair-eo/id/dataset/clcd> a <https://purl.org/faireo#AI_EOTrainingDataset> ;
+<http://w3id.org/fair-eo/id/dataset/clcd> a <http://purl.org/ai4qc#AI_EOTrainingDataset> ;
     rdfs:label "clcd" ;
-    owl:sameAs <https://purl.org/faireo/5EE3942927803E02A47EEB06E8E9A1B3> .
+    owl:sameAs <http://purl.org/ai4qc/5EE3942927803E02A47EEB06E8E9A1B3> .
 
-<http://w3id.org/fair-eo/id/dataset/dsifn> a <https://purl.org/faireo#AI_EOTrainingDataset> ;
+<http://w3id.org/fair-eo/id/dataset/dsifn> a <http://purl.org/ai4qc#AI_EOTrainingDataset> ;
     rdfs:label "dsifn" ;
-    owl:sameAs <https://purl.org/faireo/23102118AE28F719A19B1F6F3BBD989B> .
+    owl:sameAs <http://purl.org/ai4qc/23102118AE28F719A19B1F6F3BBD989B> .
 
-<http://w3id.org/fair-eo/id/dataset/egybcd> a <https://purl.org/faireo#AI_EOTrainingDataset> ;
+<http://w3id.org/fair-eo/id/dataset/egybcd> a <http://purl.org/ai4qc#AI_EOTrainingDataset> ;
     rdfs:label "egy_bcd" ;
-    owl:sameAs <https://purl.org/faireo/B64E7B3BD2BB958280F228C75DAD20ED> .
+    owl:sameAs <http://purl.org/ai4qc/B64E7B3BD2BB958280F228C75DAD20ED> .
 
-<http://w3id.org/fair-eo/id/dataset/levircdplus> a <https://purl.org/faireo#AI_EOTrainingDataset> ;
+<http://w3id.org/fair-eo/id/dataset/levircdplus> a <http://purl.org/ai4qc#AI_EOTrainingDataset> ;
     rdfs:label "levir_cd+" ;
-    owl:sameAs <https://purl.org/faireo/7777AB106A449333F214C8A48E1D8D45> .
+    owl:sameAs <http://purl.org/ai4qc/7777AB106A449333F214C8A48E1D8D45> .
 
-<http://w3id.org/fair-eo/id/dataset/msbc> a <https://purl.org/faireo#AI_EOTrainingDataset> ;
+<http://w3id.org/fair-eo/id/dataset/msbc> a <http://purl.org/ai4qc#AI_EOTrainingDataset> ;
     rdfs:label "msbc" ;
-    owl:sameAs <https://purl.org/faireo/3B28AE4982BCAC4BEA03BE17572AE23B> .
+    owl:sameAs <http://purl.org/ai4qc/3B28AE4982BCAC4BEA03BE17572AE23B> .
 
-<http://w3id.org/fair-eo/id/dataset/msoscd> a <https://purl.org/faireo#AI_EOTrainingDataset> ;
+<http://w3id.org/fair-eo/id/dataset/msoscd> a <http://purl.org/ai4qc#AI_EOTrainingDataset> ;
     rdfs:label "msoscd" ;
-    owl:sameAs <https://purl.org/faireo/334A9445DC0A6C9146C4647DAA757296> .
+    owl:sameAs <http://purl.org/ai4qc/334A9445DC0A6C9146C4647DAA757296> .
 
-<http://w3id.org/fair-eo/id/dataset/ombria> a <https://purl.org/faireo#AI_EOTrainingDataset> ;
+<http://w3id.org/fair-eo/id/dataset/ombria> a <http://purl.org/ai4qc#AI_EOTrainingDataset> ;
     rdfs:label "ombria" ;
-    owl:sameAs <https://purl.org/faireo/FB4EE2735FED259FB6FED4FC7304CD5A> .
+    owl:sameAs <http://purl.org/ai4qc/FB4EE2735FED259FB6FED4FC7304CD5A> .
 
-<http://w3id.org/fair-eo/id/dataset/seasonvaryingcdd> a <https://purl.org/faireo#AI_EOTrainingDataset> ;
+<http://w3id.org/fair-eo/id/dataset/seasonvaryingcdd> a <http://purl.org/ai4qc#AI_EOTrainingDataset> ;
     rdfs:label "season_varying_cdd" ;
-    owl:sameAs <https://purl.org/faireo/03AE8AD2D2B981AE258E3BDC24992965> .
+    owl:sameAs <http://purl.org/ai4qc/03AE8AD2D2B981AE258E3BDC24992965> .
 
-<http://w3id.org/fair-eo/id/dataset/sysucd> a <https://purl.org/faireo#AI_EOTrainingDataset> ;
+<http://w3id.org/fair-eo/id/dataset/sysucd> a <http://purl.org/ai4qc#AI_EOTrainingDataset> ;
     rdfs:label "sysu_cd" ;
-    owl:sameAs <https://purl.org/faireo/0BC9294D05222CFFA647866BA6BA9D6A> .
+    owl:sameAs <http://purl.org/ai4qc/0BC9294D05222CFFA647866BA6BA9D6A> .
 
 :hardware a feo:ComputeEnvironment ;
     feo:cpuCount 2 ;
