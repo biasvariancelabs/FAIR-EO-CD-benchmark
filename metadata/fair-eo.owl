@@ -1434,4 +1434,24 @@
     <rdfs:label xml:lang="en">Aggregation</rdfs:label>
     <rdfs:comment xml:lang="en">How a per-class metric is aggregated across classes.</rdfs:comment>
   </rdf:Description>
+  <rdf:Description rdf:about="http://w3id.org/fair-eo#UnsupervisedLearning">
+    <rdf:type rdf:resource="http://data.europa.eu/it6/TaskType"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:inScheme rdf:resource="http://w3id.org/fair-eo#TaskTypeScheme"/>
+    <skos:prefLabel xml:lang="en">Unsupervised learning</skos:prefLabel>
+    <skos:notation>unsupervised_learning</skos:notation>
+    <skos:definition xml:lang="en">Learning from unlabeled data, without ground-truth labels.</skos:definition>
+    <skos:altLabel xml:lang="en">unsupervised learning</skos:altLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://w3id.org/fair-eo#UnsupervisedClassification">
+    <rdf:type rdf:resource="http://data.europa.eu/it6/TaskType"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:inScheme rdf:resource="http://w3id.org/fair-eo#TaskTypeScheme"/>
+    <skos:prefLabel xml:lang="en">Unsupervised classification</skos:prefLabel>
+    <skos:notation>unsupervised_classification</skos:notation>
+    <skos:definition xml:lang="en">Grouping samples into classes without labeled training data.</skos:definition>
+    <skos:broader rdf:resource="http://w3id.org/fair-eo#UnsupervisedLearning"/>
+    <skos:altLabel xml:lang="en">Unsupervised Classification</skos:altLabel>
+    <skos:altLabel xml:lang="en">unsupervised classification</skos:altLabel>
+  </rdf:Description>
 </rdf:RDF>

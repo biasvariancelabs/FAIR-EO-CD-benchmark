@@ -58,6 +58,14 @@
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
     </owl:DatatypeProperty>
 
+    <!-- Number of spectral bands of a dataset -->
+    <owl:DatatypeProperty rdf:about="http://purl.org/ai4qc#num_bands">
+        <rdfs:label xml:lang="en">Number of bands</rdfs:label>
+        <rdfs:comment xml:lang="en">The number of spectral bands in the dataset.</rdfs:comment>
+        <rdfs:domain rdf:resource="http://purl.org/ai4qc#AI_EOTrainingDataset"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#long"/>
+    </owl:DatatypeProperty>
+
     <!-- Redefine DCAT properties to use string ranges to hold original values -->
     <owl:DatatypeProperty rdf:about="http://www.w3.org/ns/dcat#spatialResolutionInMeters">
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
@@ -1433,6 +1441,22 @@ by AI/ML algorithms in the peer-reviewed literature.</rdfs:definition>
     <!-- http://purl.org/ai4qc#gosting_anomaly -->
 
     <owl:Class rdf:about="http://purl.org/ai4qc#gosting_anomaly">
+        <rdfs:subClassOf rdf:resource="http://purl.org/ai4qc#EO_anomaly"/>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/ai4qc#new_anomaly -->
+
+    <owl:Class rdf:about="http://purl.org/ai4qc#new_anomaly">
+        <rdfs:subClassOf rdf:resource="http://purl.org/ai4qc#EO_anomaly"/>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/ai4qc#parallax_anomaly -->
+
+    <owl:Class rdf:about="http://purl.org/ai4qc#parallax_anomaly">
         <rdfs:subClassOf rdf:resource="http://purl.org/ai4qc#EO_anomaly"/>
     </owl:Class>
     
