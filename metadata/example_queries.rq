@@ -89,11 +89,12 @@ SELECT ?model ?dataset ?f1 WHERE {
 
 # 11) Change detection: mIoU of each model on the BANDON test split, with and without pre-training
 # SELECT ?model ?pretrained ?miou WHERE {
-#   ?run it6:hasTask/it6:hasSourceData ?d ;
-#        it6:realizes/feo:modelType ?model ;
+#   ?run feo:onDataset ?ds ;
+#        it6:realizes ?m ;
 #        feo:pretrained ?pretrained ;
 #        feo:hasEvaluationResult ?res .
-#   ?d owl:sameAs?/dct:title "Bandon dataset" .
+#   ?ds rdfs:label "bandon" .
+#   ?m dct:title ?model .
 #   ?res feo:hasMeasure feo:IoU ; feo:hasAggregation feo:Mean ;
 #        feo:onSplit feo:TestSplit ; feo:value ?miou .
 # } ORDER BY DESC(?miou)
